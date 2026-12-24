@@ -1,0 +1,299 @@
+<!doctype html>
+<!-- data-stage: "early" = download works, says the full release is coming. "soon" = no download, just "Coming early 2027". "live" = released. -->
+<html lang="en" data-stage="early">
+<head>
+<meta charset="utf-8">
+<title>Loadout for Windows</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="All your Steam, Epic, Roblox and Minecraft games in one free Windows app you can make your own.">
+<meta name="theme-color" content="#ff1a8c">
+<meta property="og:title" content="Loadout">
+<meta property="og:description" content="All your games in one launcher you can make your own. Free for Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jxcee1.github.io/loadout/">
+<meta property="og:image" content="https://jxcee1.github.io/loadout/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://jxcee1.github.io/loadout/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="preload" as="image" href="img/library.webp">
+<style>
+:root{color-scheme:dark;--pink:#ff1a8c;--ink:#14050d;--black:#0b0709;--panel:#1a0e15;--line:#3a1f2f;--soft:#d3b8c6;--wide:"Archivo","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{background:var(--black);color:#fff;font:17px/1.55 var(--wide);overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+h1,h2{font-stretch:118%;font-weight:850;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.4vw,5.2rem)}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+h3{font-size:1.18rem;font-weight:750;line-height:1.25}
+p{text-wrap:pretty}
+.in{width:min(1200px,100% - clamp(40px,8vw,112px));margin-inline:auto}
+section{padding-block:clamp(72px,10vw,136px)}
+.soft{color:var(--soft)}
+.lead{font-size:clamp(1.08rem,1.6vw,1.28rem);max-width:34em}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+
+/* top */
+.top{background:var(--pink);color:var(--ink);position:relative;padding-bottom:clamp(120px,24vw,330px)}
+.top :focus-visible{outline-color:var(--ink)}
+header{display:flex;align-items:center;gap:28px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:11px;font-size:1.32rem;font-weight:850;font-stretch:112%;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.brand svg{width:38px;height:38px}
+header nav{display:flex;gap:6px}
+header nav a{padding:10px 14px;border-radius:12px;font-weight:650;text-decoration:none}
+header nav a:hover{background:#14050d1f}
+.hero{padding-top:clamp(34px,6vw,84px);padding-bottom:clamp(44px,5.4vw,76px)}
+.hero h1{max-width:9.6em}
+.hero .lead{margin-top:22px;font-weight:560;max-width:29em}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:62px;padding:14px 28px;border:0;border-radius:18px;font:750 1.14rem/1.2 var(--wide);text-decoration:none;cursor:pointer;background:var(--ink);color:#fff;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s}
+.btn:hover{transform:translateY(-2px);background:#000}.btn:active{transform:scale(.98)}
+.btn svg{width:21px;height:21px;flex:none}
+.btn.pink{background:var(--pink);color:var(--ink)}.btn.pink:hover{background:#ff4aa5}
+.fine{font-size:.94rem;font-weight:560;line-height:1.45}
+.stage{margin-top:16px;font-weight:700}
+.phone{display:none}.is-phone .phone{display:inline-flex}.is-phone .pc{display:none}
+[data-stage=soon] .dl{display:none!important}[data-stage=live] .stage{display:none}[data-stage=soon] .early,[data-stage=early] .soon,[data-stage=live] .soon{display:none}
+
+/* app window */
+.win{border-radius:clamp(10px,1.5vw,20px);overflow:hidden;background:#1b0d18;box-shadow:0 0 0 1px #ffffff26,0 40px 90px -20px #000c}
+.win img{width:100%;height:auto}
+.shot{position:relative;z-index:1;margin-top:calc(-1*clamp(120px,24vw,330px))}
+/* he sits on the window: his hips line up with its top edge */
+.sit{position:absolute;z-index:2;right:1.5%;width:clamp(84px,14vw,170px);bottom:100%;margin-bottom:calc(-1*clamp(84px,14vw,170px)*.78);transform-origin:50% 64%;animation:sway 3.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+
+.works{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 40px;padding-top:56px}
+.works span{display:flex;align-items:center;gap:12px;font-weight:650;font-size:1.06rem}
+.works img{width:38px;height:38px;object-fit:contain}
+
+/* looks */
+.looks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(32px,5vw,72px);align-items:center}
+.looks .lead{margin-top:18px}
+fieldset{border:0;padding:0;margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+legend{padding:0;margin-bottom:12px;font-weight:650}
+.sw{position:relative}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.sw span{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px 8px 10px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-weight:650}
+.sw i{width:30px;height:30px;border-radius:9px;background:var(--c)}
+.sw input:checked+span{background:#fff;color:var(--ink);box-shadow:none}
+.sw input:focus-visible+span{outline:3px solid var(--pink);outline-offset:3px}
+.sw input:hover:not(:checked)+span{background:#29151f}
+.fade{display:grid}.fade img{grid-area:1/1;opacity:0;transition:opacity .45s}.fade img.on{opacity:1}
+
+/* tweaks: a pink field again */
+.tw{background:#2a0418}
+.tw .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
+.tw .win{aspect-ratio:1.12}.tw .win img{width:147%;max-width:none;margin:-4.5% 0 0 -26%}
+.tw ul{list-style:none;padding:0;margin-top:28px;display:grid;gap:18px}
+.tw li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.on-sw{width:52px;height:30px;border-radius:15px;background:var(--pink);position:relative;margin-top:2px}
+.on-sw::after{content:"";position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}
+.tw .fine{margin-top:26px;color:var(--soft)}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.tools div{padding:26px 28px 28px 0;border-bottom:1px solid var(--line)}
+.tools p{margin-top:6px;color:var(--soft)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:clamp(56px,7vw,92px);background:var(--pink);color:var(--ink);border-radius:28px;padding:clamp(28px,4.4vw,60px)}
+.ask p{margin-top:14px;font-weight:540}
+.box{background:var(--ink);color:#fff;border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center}
+.box span{flex:1;padding-left:12px;min-height:1.6em}.box b{background:var(--pink);color:var(--ink);padding:13px 20px;border-radius:12px;white-space:nowrap}
+
+/* clips from TikTok */
+.vids{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(20px,3vw,40px);align-items:center;padding-top:0}
+.vids p{margin-top:16px}
+.vid{position:relative;width:clamp(150px,22vw,270px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#1b0d18}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(#0000 55%,#0009);cursor:pointer;color:#fff;font:700 1rem var(--wide);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px}
+.vid button svg{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;transition:transform .18s}
+.vid button:hover svg{transform:scale(1.08)}
+.vid.playing button{display:none}
+
+/* install */
+.inst{background:#fff;color:var(--ink)}
+.inst .soft{color:#5d4450}.inst :focus-visible{outline-color:var(--pink)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:48px}
+.pic{height:210px;border-radius:22px;background:#ffe0ef;display:grid;place-items:center;margin-bottom:20px;overflow:hidden}
+.steps p{margin-top:6px}
+.file{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 12px 30px -12px #8a0f5566;font-weight:650;font-size:.94rem}
+.file img{width:44px}.file small{display:block;font-weight:500;font-size:.86rem;color:#5d4450}
+.warn{width:min(250px,88%);background:#1667b8;color:#fff;padding:16px 18px;border-radius:6px;font-size:.88rem;line-height:1.4;box-shadow:0 12px 30px -12px #0a3a6baa}
+.warn b{display:block;font-size:1rem;margin-bottom:4px}.warn u{font-weight:750;background:#fff;color:#0e4c8a;padding:1px 6px;border-radius:4px;text-decoration:none}
+.warn em{display:block;width:max-content;margin:12px 0 0 auto;font-style:normal;font-weight:700;border:2px solid #fff;padding:4px 12px;border-radius:3px}
+.ready{display:grid;justify-items:center;gap:12px;font-weight:750}.ready img{width:84px}
+.safe{margin-top:44px;padding-top:26px;border-top:2px solid #f3d3e2;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px}
+code{font:500 .86rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+
+/* questions */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-weight:700;font-size:1.12rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;border:solid var(--pink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);flex:none;margin-right:6px;transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding:0 40px 24px 0;color:var(--soft)}
+
+/* end */
+.end{background:linear-gradient(#0b0709,#3d0424);padding-bottom:0;overflow:clip}
+.end .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.end .say{padding-bottom:clamp(56px,8vw,120px)}.end .lead{margin-top:16px}
+.end .art{width:min(100%,520px);justify-self:end;margin-bottom:-6px}
+footer{background:var(--black);padding-block:36px;color:var(--soft);font-size:.94rem}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:baseline}footer p{flex:1 1 420px}footer a{padding-block:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:#fff;color:var(--ink);font-weight:700;padding:14px 22px;border-radius:14px;opacity:0;transition:.3s;z-index:9;width:max-content;max-width:calc(100vw - 32px);pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){.looks,.tw .in,.faq,.ask,.end .in{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.vids{grid-template-columns:1fr 1fr}.vids>div:first-child{grid-column:1/-1}.vid{width:100%}.tw .copy{order:-1}.end .say{padding-bottom:0}.end .art{justify-self:center;width:min(86%,420px)}}
+@media(max-width:700px){body{font-size:16px}header{gap:10px;padding-block:16px}header nav a:not(.keep){display:none}.hero{padding-bottom:132px}.btn{width:100%}.steps,.safe{grid-template-columns:minmax(0,1fr)}.shot.in{width:100%;padding-left:20px;overflow:clip;overflow-clip-margin:0;overflow:visible}.shot .win{width:calc(100% + 0px);border-radius:14px 0 0 14px;overflow:hidden}.shot .win img{width:178%;max-width:none}.works{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:40px;width:calc(100% - 40px)}.tw .win img{width:175%;margin-left:-36%}.tw .win{aspect-ratio:.95}.pic{height:190px}}
+@media(max-width:460px){.tools{grid-template-columns:minmax(0,1fr)}.tools div{padding-right:0}.box{flex-direction:column;align-items:stretch;text-align:center}.box span{padding:8px 6px 0;text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v11m0 0 5-5m-5 5-5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.500 8.500M12 4l4.500 4.500M5 13v6.500h14V13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 66 66"><circle cx="33" cy="33" r="33" fill="#ff1a8c"/><path d="M27 20.500v25a2 2 0 0 0 3.050 1.700l20-12.500a2 2 0 0 0 0-3.400l-20-12.500A2 2 0 0 0 27 20.500z" fill="#14050d"/></symbol>
+</svg>
+
+<div class="top">
+  <header class="in">
+    <a class="brand" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14050d"/><g transform="translate(10.88 10.88) scale(.66)" fill="#ff1a8c"><path d="M13 8h9a5 5 0 0 1 5 5v24h24a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z"/><path d="M35 10.600a2.600 2.600 0 0 1 3.900-2.250l15.200 8.900a2.600 2.600 0 0 1 0 4.500l-15.200 8.900A2.600 2.600 0 0 1 35 28.400z"/></g></svg>Loadout</a>
+    <nav aria-label="Page"><a href="#looks">Looks</a><a href="#tweaks">Tweaks</a><a href="#tools">Tools</a><a href="#questions">Questions</a><a class="keep" href="#install">Install</a></nav>
+  </header>
+  <div class="hero in">
+    <h1>All your games in one place.</h1>
+    <p class="lead">Loadout puts your Steam, Epic, Roblox and Minecraft games in one app, and you decide how it looks.</p>
+    <div class="get">
+      <a class="btn pc dl" data-dl href="https://github.com/Jxcee1/loadout/releases/download/v0.8.2/Loadout-Setup-0.8.2.exe"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
+      <button class="btn phone dl" data-send type="button"><svg aria-hidden="true"><use href="#send"/></svg>Send it to my PC</button>
+      <p class="fine dl"><span class="pc-note">Free. Windows 10 or 11.<br><span data-ver>Version 0.8.2, 113 MB</span></span></p>
+      <p class="soon"><strong style="font-size:1.5rem">Coming early 2027</strong></p>
+    </div>
+    <p class="fine stage early">This is an early version. The full release is coming early 2027.</p>
+  </div>
+</div>
+
+<main>
+<div class="shot in">
+  <img class="sit" src="img/homie.webp" width="402" height="865" alt="">
+  <div class="win"><img src="img/library.webp" width="1800" height="1140" alt="Loadout's library, with Fortnite at the top and covers for Gorilla Tag, Rainbow Six Siege and more below it"></div>
+</div>
+<div class="works in">
+  <span><img src="img/ico-steam.png" alt="">Steam</span><span><img src="img/ico-epic.png" alt="">Epic Games</span><span><img src="img/ico-roblox.png" alt="">Roblox</span><span><img src="img/ico-minecraft.png" alt="">Minecraft</span>
+</div>
+
+<section id="looks"><div class="in looks">
+  <div>
+    <h2>Make it yours</h2>
+    <p class="lead soft">Pick a theme, move your widgets around, and keep your music, playtime and PC stats on the home page. Theme maker lets you build your own look.</p>
+    <fieldset><legend>Try one</legend>
+      <label class="sw"><input type="radio" name="look" value="pink" checked><span><i style="--c:linear-gradient(135deg,#ff1a8c,#7a1460)"></i>Pink</span></label>
+      <label class="sw"><input type="radio" name="look" value="ice"><span><i style="--c:linear-gradient(135deg,#5cc8ff,#16405c)"></i>Ice</span></label>
+      <label class="sw"><input type="radio" name="look" value="ember"><span><i style="--c:linear-gradient(135deg,#ff6238,#5c1a10)"></i>Ember</span></label>
+      <label class="sw"><input type="radio" name="look" value="candy"><span><i style="--c:linear-gradient(135deg,#ff7ac0,#6d3a8f)"></i>Candy</span></label>
+      <label class="sw"><input type="radio" name="look" value="daylight"><span><i style="--c:linear-gradient(135deg,#ffffff 45%,#2457e6 46%)"></i>Daylight</span></label>
+    </fieldset>
+  </div>
+  <div class="win fade" id="fade"><img class="on" data-l="pink" src="img/home-pink.webp" width="1800" height="1140" loading="lazy" alt="Loadout's home page with a clock, recent games, PC stats, playtime and music"></div>
+</div></section>
+
+<section id="tweaks" class="tw"><div class="in">
+  <div class="win"><img src="img/tweaks.webp" width="1800" height="1140" loading="lazy" alt="The Performance page, a list of Windows settings with a switch next to each one"></div>
+  <div class="copy">
+    <h2>PC tweaks with an off switch</h2>
+    <ul>
+      <li><span class="on-sw" aria-hidden="true"></span><div><h3>It says what each one does</h3><p class="soft">Performance, input delay, network and Windows settings, explained in plain words.</p></div></li>
+      <li><span class="on-sw" aria-hidden="true"></span><div><h3>It marks the ones that help</h3><p class="soft">You can turn on the recommended ones together, or go one at a time.</p></div></li>
+      <li><span class="on-sw" aria-hidden="true"></span><div><h3>You can undo it</h3><p class="soft">Switch a tweak off on the same page and your old setting comes back.</p></div></li>
+    </ul>
+    <p class="fine">How much you notice depends on your PC and the game.</p>
+  </div>
+</div></section>
+
+<section id="tools"><div class="in">
+  <h2>Only the tools you want</h2>
+  <div class="tools">
+    <div><h3>Clips</h3><p>Save the last 30 to 60 seconds of your game with one shortcut.</p></div>
+    <div><h3>Colors</h3><p>Set brightness, contrast and gamma, plus color boost on NVIDIA cards.</p></div>
+    <div><h3>Storage</h3><p>See which games are filling your drive, biggest first.</p></div>
+    <div><h3>Playtime</h3><p>Charts of what you play and when, plus break reminders.</p></div>
+    <div><h3>Sensitivity</h3><p>Get the same aim in a different game.</p></div>
+    <div><h3>Save backups</h3><p>Copy your worlds and progress, and put them back if something goes wrong.</p></div>
+  </div>
+  <div class="ask">
+    <div><h2>Think of a tool. Get it.</h2><p>Type what you want in the Tool shop and Claude builds it for you. You need the Claude app, and you connect it once. Tools it makes can't go online, open your files or change Windows.</p></div>
+    <div class="box"><span id="idea">A tool that picks a random game for me</span><b aria-hidden="true">Make it</b></div>
+  </div>
+</div></section>
+
+<section class="in vids">
+  <div><h2>For the friend who's always "getting on"</h2><p class="lead soft">You might know these two from TikTok.</p></div>
+  <div class="vid"><video src="getting-on.mp4" poster="img/poster-on.webp" preload="none" playsinline></video><button type="button" aria-label="Play the I'm getting on homie, 38 seconds"><svg aria-hidden="true"><use href="#play"/></svg>"I'm getting on"</button></div>
+  <div class="vid"><video src="lag.mp4" poster="img/poster-lag.webp" preload="none" playsinline></video><button type="button" aria-label="Play the lag homie, 44 seconds"><svg aria-hidden="true"><use href="#play"/></svg>"That was lag"</button></div>
+</section>
+
+<section id="install" class="inst"><div class="in">
+  <h2>Installing it</h2>
+  <ol class="steps">
+    <li><div class="pic" aria-hidden="true"><div class="file"><img src="logo.svg" alt=""><span><span data-file>Loadout-Setup-0.8.2.exe</span><small data-size>113 MB</small></span></div></div><h3>Open the file you downloaded</h3><p class="soft">It's in your Downloads folder.</p></li>
+    <li><div class="pic" aria-hidden="true"><div class="warn"><b>Windows protected your PC</b>An app you don't know was stopped. <u>More info</u><em>Run anyway</em></div></div><h3>If a blue box shows up, click More info, then Run anyway</h3><p class="soft">Windows shows it because Loadout is new and isn't signed yet.</p></li>
+    <li><div class="pic" aria-hidden="true"><div class="ready"><img src="logo.svg" alt="">Your games are in</div></div><h3>Loadout opens and finds your games</h3><p class="soft">Your games stay where they are. Nothing gets moved.</p></li>
+  </ol>
+  <div class="safe">
+    <p><strong>Only click Run anyway if you got Loadout from this page.</strong> <span class="soft">The download comes straight from <a href="https://github.com/Jxcee1/loadout/releases">Loadout's page on GitHub</a>.</span></p>
+    <p class="soft" id="sum">To check the file yourself, its SHA-256 is<br><code data-sha>e209f6ddeb06ba91951edaa2fa74279c8f952eb77856e3e7b5d7c1e41b9c5129</code></p>
+  </div>
+</div></section>
+
+<section id="questions"><div class="in faq">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>Is it free?</summary><p>Yes.</p></details>
+    <details><summary>Does it need my game passwords?</summary><p>No, and it never asks for them. Loadout opens the games you already have through their own launchers, so you stay signed in there.</p></details>
+    <details><summary>Do I still need Steam and Epic?</summary><p>Yes. Your games still run through them. You just don't have to go looking through each one.</p></details>
+    <details><summary>Does it work on a Mac, a phone or a console?</summary><p>No, just Windows 10 and 11 for now.</p></details>
+    <details><summary>How does it update?</summary><p>By itself. It downloads the new version and installs it when Loadout closes. You can turn that off in Settings.</p></details>
+    <details><summary>How do I uninstall it?</summary><p>First turn off any tweaks you used, and turn off Colors. Then open Windows Settings, Apps, Installed apps, find Loadout and choose Uninstall.</p></details>
+  </div>
+</div></section>
+</main>
+
+<section class="end"><div class="in">
+  <div class="say">
+    <h2>Your lobby is still 1/2</h2>
+    <p class="lead soft">Get Loadout, then send this page to your homie.</p>
+    <div class="get">
+      <a class="btn pink pc dl" data-dl href="https://github.com/Jxcee1/loadout/releases/download/v0.8.2/Loadout-Setup-0.8.2.exe"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
+      <button class="btn pink phone dl" data-send type="button"><svg aria-hidden="true"><use href="#send"/></svg>Send it to my PC</button>
+      <p class="soon"><strong style="font-size:1.5rem">Coming early 2027</strong></p>
+    </div>
+  </div>
+  <img class="art" src="img/lobby.webp" width="830" height="730" loading="lazy" alt="A stick figure in a pink headset waiting next to an empty spot">
+</div></section>
+<footer><div class="in"><p>Loadout isn't made by or connected to Valve, Epic Games, Roblox, Mojang or Microsoft. Game names and art belong to their owners.</p><a href="https://github.com/Jxcee1/loadout">GitHub</a><a href="https://github.com/Jxcee1/loadout/releases">All versions</a></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const all=q=>document.querySelectorAll(q),root=document.documentElement,PAGE='https://jxcee1.github.io/loadout/'
+// phones can't run it, so they get a button that sends the link instead
+if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){root.classList.add('is-phone');for(const e of all('.pc-note'))e.textContent='Loadout runs on Windows, so open this page on your PC to install it.'}
+let timer;const toast=s=>{const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),3500)}
+for(const b of all('[data-send]'))b.onclick=async()=>{try{if(navigator.share)return await navigator.share({title:'Loadout for Windows',url:PAGE})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(PAGE);toast('Link copied. Send it to yourself and open it on your PC.')}catch{toast('Open '+PAGE.slice(8)+' on your PC')}}
+for(const a of all('[data-dl]'))a.addEventListener('click',()=>toast('Downloading. Open the file when it finishes.'))
+// looks: load each picture the first time it's picked
+const fade=document.getElementById('fade');for(const r of all('[name=look]'))r.onchange=()=>{let i=fade.querySelector(`[data-l=${r.value}]`);if(!i){i=fade.firstElementChild.cloneNode();i.className='';i.dataset.l=r.value;i.loading='eager';i.src=`img/home-${r.value}.webp`;fade.append(i)}const want=r.value;i.decode().catch(()=>{}).then(()=>{if(document.querySelector('[name=look]:checked').value!==want)return;for(const x of fade.children)x.classList.toggle('on',x===i)})}
+for(const v of all('.vid')){const m=v.querySelector('video');v.querySelector('button').onclick=()=>{for(const o of all('video'))if(o!==m)o.pause();m.controls=true;v.classList.add('playing');m.play()};m.onended=()=>{v.classList.remove('playing');m.controls=false;m.load()}}
+// ideas type themselves in the box
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const el=document.getElementById('idea'),L=['A tool that picks a random game for me','A crosshair picker','A countdown to the new season','A list of games to finish'];let n=0,i=L[0].length,back=true;const step=()=>{i+=back?-1:1;el.textContent=L[n].slice(0,i)||'\u00a0';let w=back?22:48;if(back&&i<=0){back=false;n=(n+1)%L.length;w=250}else if(!back&&i>=L[n].length){back=true;w=2400}setTimeout(step,w)};setTimeout(step,2400)}
+// always point at the newest version on GitHub; if that fails, the links above still work
+fetch('https://api.github.com/repos/Jxcee1/loadout/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(j=>{const f=j.assets.find(a=>/^Loadout-Setup-[\d.]+\.exe$/.test(a.name));if(!f||!f.browser_download_url.startsWith('https://github.com/Jxcee1/loadout/releases/download/'))return;const mb=Math.round(f.size/1e6)+' MB',put=(q,s)=>{for(const e of all(q))e.textContent=s};for(const a of all('[data-dl]'))a.href=f.browser_download_url;put('[data-ver]','Version '+j.tag_name.replace(/^v/,'')+', '+mb);put('[data-file]',f.name);put('[data-size]',mb);const h=/^sha256:([0-9a-f]{64})$/.exec(f.digest||'');if(h)put('[data-sha]',h[1]);else document.getElementById('sum').hidden=true}).catch(()=>{})
+}
+</script>
+</body>
+</html>
