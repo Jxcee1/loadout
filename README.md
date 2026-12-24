@@ -1,4 +1,4 @@
-# Loadout
+<img src="build/banner.png" alt="Loadout" width="100%">
 
 All your Steam, Epic, Roblox and Minecraft games in one launcher you can make your own.
 
